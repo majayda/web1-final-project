@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyBuddy SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">SB</div>
+      <div class="brand-text">
+        <h1>StudyBuddy</h1>
+        <p class="muted">Student Planner • Habit Tracker • Resources</p>
+      </div>
+    </div>
+
+    <button class="icon-btn burger" id="burgerBtn" aria-label="فتح القائمة" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="app-nav" id="appNav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="#dashboard" data-route="dashboard">Dashboard</a>
+      <a class="nav-link" href="#tasks" data-route="tasks">Tasks</a>
+      <a class="nav-link" href="#habits" data-route="habits">Habits</a>
+      <a class="nav-link" href="#resources" data-route="resources">Resources</a>
+      <a class="nav-link" href="#settings" data-route="settings">Settings / About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view" data-view="dashboard">
+      <div class="view-head">
+        <h2>Dashboard</h2>
+        <p class="muted">نظرة سريعة + إجراءات سريعة</p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>Tasks due soon</h3>
+          <p class="big" id="dueSoonCount">0</p>
+          <p class="muted">مهام خلال 3 أيام</p>
+        </article>
+
+        <article class="card">
+          <h3>Completed tasks</h3>
+          <p class="big" id="completedCount">0</p>
+          <p class="muted">عدد المهام المكتملة</p>
+        </article>
+
+        <article class="card">
+          <h3>Habit streak</h3>
+          <p class="big" id="habitStreak">0</p>
+          <p class="muted">سلسلة أيام (streak)</p>
+        </article>
+
+        <article class="card">
+          <h3>Progress</h3>
+          <div class="progress-wrap" aria-label="شريط تقدم إنجاز المهام">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <p class="muted"><span id="progressText">0%</span> إنجاز</p>
+        </article>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h3>Today</h3>
+          <ul class="list" id="todayList"></ul>
+          <p class="muted small" id="todayHint">لا توجد مهام لليوم.</p>
+        </section>
+
+        <section class="card">
+          <h3>Quick add task</h3>
+          <form id="quickTaskForm" class="form">
+            <label>
+              Title (إجباري)
+              <input type="text" name="title" placeholder="مثال: واجب Web-1" required />
+            </label>
+            <label>
+              Due Date (إجباري)
+              <input type="date" name="dueDate" required />
+            </label>
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="view hidden" data-view="tasks">
+      <div class="view-head">
+        <h2>Tasks</h2>
+        <p class="muted">CRUD + Filter + Sort</p>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h3 id="taskFormTitle">Add Task</h3>
+
+          <form id="taskForm" class="form">
+            <input type="hidden" name="id" value="">
+
+            <label>
+              Title (إجباري)
+              <input type="text" name="title" required />
+            </label>
+
+            <label>
+              Description (اختياري)
+              <textarea name="description" rows="3" placeholder="تفاصيل بسيطة..."></textarea>
+            </label>
+
+            <label>
+              Due Date (إجباري)
+              <input type="date" name="dueDate" required />
+            </label>
+
+            <div class="row">
+              <label>
+                Priority
+                <select name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+
+              <label>
+                Category
+                <select name="category">
+                  <option value="study" selected>Study</option>
+                  <option value="university">University</option>
+                  <option value="personal">Personal</option>
+                  <option value="work">Work</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="row">
+              <button class="btn primary" type="submit">Save</button>
+              <button class="btn" type="button" id="taskCancelBtn">Cancel</button>
+            </div>
+
+            <p class="muted small">ملاحظة: الحسابات على Dashboard تتحدث تلقائياً.</p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h3>Filters</h3>
+
+          <div class="filters">
+            <label>
+              Search
+              <input type="search" id="taskSearch" placeholder="ابحث بعنوان/وصف..." />
+            </label>
+
+            <div class="row">
+              <label>
+                Status
+                <select id="taskStatus">
+                  <option value="all" selected>All</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </label>
+
+              <label>
+                Sort
+                <select id="taskSort">
+                  <option value="dueAsc" selected>Due date ↑</option>
+                  <option value="dueDesc">Due date ↓</option>
+                  <option value="priority">Priority</option>
+                  <option value="createdDesc">Newest</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <hr class="sep"/>
+
+          <h3>Tasks list</h3>
+          <div id="taskList" class="cards-col"></div>
+          <p class="muted small" id="taskEmpty">لا توجد مهام.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="habits" class="view hidden" data-view="habits">
+      <div class="view-head">
+        <h2>Habits</h2>
+        <p class="muted">تتبع أسبوعي (Weekly Habits)</p>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h3>Add Habit</h3>
+          <form id="habitForm" class="form">
+            <label>
+              Habit name (إجباري)
+              <input type="text" name="name" required placeholder="مثال: مراجعة ساعة يومياً" />
+            </label>
+
+            <fieldset class="weekdays">
+              <legend class="muted">اختر أيام الأسبوع</legend>
+              <label><input type="checkbox" name="days" value="0"> الأحد</label>
+              <label><input type="checkbox" name="days" value="1" checked> الإثنين</label>
+              <label><input type="checkbox" name="days" value="2" checked> الثلاثاء</label>
+              <label><input type="checkbox" name="days" value="3" checked> الأربعاء</label>
+              <label><input type="checkbox" name="days" value="4" checked> الخميس</label>
+              <label><input type="checkbox" name="days" value="5"> الجمعة</label>
+              <label><input type="checkbox" name="days" value="6"> السبت</label>
+            </fieldset>
+
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+
+          <hr class="sep"/>
+
+          <div class="mini-stats">
+            <div>
+              <p class="muted small">هذا الأسبوع</p>
+              <p class="big" id="weekCompletion">0%</p>
+            </div>
+            <div>
+              <p class="muted small">Streak</p>
+              <p class="big" id="habitStreak2">0</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Habits list</h3>
+          <div id="habitList" class="cards-col"></div>
+          <p class="muted small" id="habitEmpty">لا توجد عادات.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="view hidden" data-view="resources">
+      <div class="view-head">
+        <h2>Resources</h2>
+        <p class="muted">Fetch JSON + Search + Category filter + Favorites</p>
+      </div>
+
+      <div class="card">
+        <div class="row wrap">
+          <label class="grow">
+            Search
+            <input type="search" id="resSearch" placeholder="ابحث عن مورد..." />
+          </label>
+
+          <label>
+            Category
+            <select id="resCategory">
+              <option value="all" selected>All</option>
+            </select>
+          </label>
+
+          <button class="btn" id="resReloadBtn" type="button">Reload</button>
+        </div>
+
+        <div class="status" id="resStatus" role="status" aria-live="polite"></div>
+
+        <div id="resList" class="grid cards"></div>
+        <p class="muted small" id="resEmpty">لا توجد نتائج.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="view hidden" data-view="settings">
+      <div class="view-head">
+        <h2>Settings / About</h2>
+        <p class="muted">Theme + Reset + About</p>
+      </div>
+
+      <div class="grid two">
+        <section class="card">
+          <h3>Theme</h3>
+          <div class="row">
+            <button class="btn" id="themeToggleBtn" type="button">Toggle Light/Dark</button>
+            <span class="muted small" id="themeLabel">Light</span>
+          </div>
+
+          <hr class="sep"/>
+
+          <h3>Reset Data</h3>
+          <p class="muted">يمسح كل البيانات من localStorage (Tasks / Habits / Favorites / Settings)</p>
+          <button class="btn danger" id="resetBtn" type="button">Reset</button>
+          <p class="muted small" id="resetHint"></p>
+        </section>
+
+        <section class="card">
+          <h3>About</h3>
+          <form id="aboutForm" class="form">
+            <label>
+              اسم الطالب
+              <input type="text" name="studentName" placeholder="اكتب اسمك..." />
+            </label>
+            <label>
+              وصف التطبيق
+              <textarea name="appDesc" rows="4">StudyBuddy يساعد الطالب على تنظيم المهام وتتبع العادات وحفظ الموارد التعليمية.</textarea>
+            </label>
+            <button class="btn primary" type="submit">Save</button>
+          </form>
+
+          <hr class="sep"/>
+
+          <div class="about-box">
+            <p class="muted small">المحفوظ حالياً:</p>
+            <p><strong id="savedStudentName">—</strong></p>
+            <p class="muted small" id="savedAppDesc"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="muted small">© StudyBuddy SPA — Web-1 (Vanilla JS + localStorage)</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

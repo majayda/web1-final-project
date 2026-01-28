@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "MDN - JavaScript Guide", "category": "JavaScript", "description": "مرجع ممتاز لتعلم JavaScript بشكل رسمي.", "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" },
+  { "id": 2, "title": "MDN - Fetch API", "category": "JavaScript", "description": "شرح fetch وطلبات الشبكة.", "link": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" },
+  { "id": 3, "title": "MDN - localStorage", "category": "JavaScript", "description": "تخزين البيانات محلياً داخل المتصفح.", "link": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" },
+  { "id": 4, "title": "CSS Flexbox", "category": "CSS", "description": "أساسيات Flexbox للتصميم المتجاوب.", "link": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox" },
+  { "id": 5, "title": "CSS Grid", "category": "CSS", "description": "تعلم Grid لبناء Layouts قوية.", "link": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Grids" },
+  { "id": 6, "title": "Semantic HTML", "category": "HTML", "description": "مفهوم العناصر الدلالية مثل header/nav/main/section/footer.", "link": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics" },
+  { "id": 7, "title": "HTML Forms", "category": "HTML", "description": "نماذج الإدخال والتحقق الأساسي.", "link": "https://developer.mozilla.org/en-US/docs/Learn/Forms" },
+  { "id": 8, "title": "JavaScript Date", "category": "JavaScript", "description": "التعامل مع التواريخ (مهم للمقارنة بين due dates).", "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" },
+  { "id": 9, "title": "Accessibility Basics", "category": "UI/UX", "description": "مبادئ الوصولية (ARIA / labels).", "link": "https://developer.mozilla.org/en-US/docs/Learn/Accessibility" },
+  { "id": 10, "title": "Responsive Design", "category": "UI/UX", "description": "فهم Mobile-first وMedia Queries.", "link": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design" },
+  { "id": 11, "title": "Event Delegation", "category": "JavaScript", "description": "التعامل مع الأحداث بطريقة صحيحة في القوائم.", "link": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events" },
+  { "id": 12, "title": "JSON Basics", "category": "JavaScript", "description": "تعلم JSON وقراءة الملفات.", "link": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON" }
+]
